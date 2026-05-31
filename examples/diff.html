@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Diff Result</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #569cd6;
+    }
+    .diff-item {
+      background: #252526;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid #3c3c3c;
+    }
+    .diff-header {
+      padding: 12px 16px;
+      background: #2d2d30;
+      border-bottom: 1px solid #3c3c3c;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .diff-badge {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .diff-badge.add { background: #22863a; color: #dcffe4; }
+    .diff-badge.remove { background: #d73a49; color: #ffeef0; }
+    .diff-badge.change { background: #d4d700; color: #3c3c3c; }
+    .diff-badge.type-change { background: #f66a0a; color: #fff5e6; }
+    .diff-path {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 14px;
+      color: #569cd6;
+    }
+    .diff-content {
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+    }
+    .diff-column {
+      flex: 1;
+    }
+    .diff-column-title {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .diff-column-title.before { color: #f48771; }
+    .diff-column-title.after { color: #89d185; }
+    .diff-value {
+      background: #1e1e1e;
+      border-radius: 4px;
+      padding: 12px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .diff-value.before { border-left: 3px solid #f48771; }
+    .diff-value.after { border-left: 3px solid #89d185; }
+    .empty {
+      color: #666;
+      font-style: italic;
+    }
+    .summary {
+      background: #2d2d30;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+    .summary-item {
+      text-align: center;
+    }
+    .summary-count {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .summary-label {
+      font-size: 12px;
+      color: #808080;
+      text-transform: uppercase;
+    }
+    .count-add { color: #89d185; }
+    .count-remove { color: #f48771; }
+    .count-change { color: #dcdcaa; }
+    .count-type { color: #ce9178; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>JSON Diff Result</h1>
+    <div class="summary">
+    <div class="summary-item">
+      <div class="summary-count count-add">3</div>
+      <div class="summary-label">Added</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-count count-remove">1</div>
+      <div class="summary-label">Removed</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-count count-change">3</div>
+      <div class="summary-label">Changed</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-count count-type">1</div>
+      <div class="summary-label">Type Changed</div>
+    </div>
+  </div>
+    <div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge change">change</span>
+      <span class="diff-path">$.age</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span style="color: #b5cea8;">30</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #b5cea8;">31</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge change">change</span>
+      <span class="diff-path">$.address.city</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span style="color: #ce9178;">"NYC"</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"Boston"</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge remove">remove</span>
+      <span class="diff-path">$.address.zip</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span style="color: #b5cea8;">10001</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span class="empty">(none)</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge add">add</span>
+      <span class="diff-path">$.address.country</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span class="empty">(none)</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"USA"</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge change">change</span>
+      <span class="diff-path">$.tags[1]</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span style="color: #ce9178;">"b"</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"x"</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge add">add</span>
+      <span class="diff-path">$.tags[3]</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span class="empty">(none)</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"d"</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge type-change">type-change</span>
+      <span class="diff-path">$.score</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span style="color: #b5cea8;">42</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"42"</span></div>
+      </div>
+    </div>
+  </div>
+<div class="diff-item">
+    <div class="diff-header">
+      <span class="diff-badge add">add</span>
+      <span class="diff-path">$.email</span>
+    </div>
+    <div class="diff-content">
+      <div class="diff-column">
+        <div class="diff-column-title before">Before</div>
+        <div class="diff-value before"><span class="empty">(none)</span></div>
+      </div>
+      <div class="diff-column">
+        <div class="diff-column-title after">After</div>
+        <div class="diff-value after"><span style="color: #ce9178;">"john@example.com"</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "@myorg/json-diff",
+  "version": "1.0.0",
+  "description": "A powerful JSON diff tool with visualization",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "jsondiff": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --test dist/*.test.js",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "json",
+    "diff",
+    "compare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "fast-json-patch": "^3.1.1",
+    "typescript": "^5.0.0"
+  }
+}

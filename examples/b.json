@@ -1,0 +1,16 @@
+{
+  "name": "John Doe",
+  "age": "31",
+  "phone": "+1-555-123-4567",
+  "address": {
+    "street": "456 Oak Ave",
+    "city": "New York",
+    "country": "USA"
+  },
+  "hobbies": ["reading", "hiking", "coding", "photography"],
+  "scores": [
+    { "id": 2, "subject": "English", "score": 95 },
+    { "id": 1, "subject": "Math", "score": 90 },
+    { "id": 4, "subject": "History", "score": 82 }
+  ]
+}

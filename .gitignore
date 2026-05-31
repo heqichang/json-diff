@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.js.map
+*.d.ts
+*.d.ts.map
+!test/*.js
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+IDE/
+.idea/
+*.swp
+*.swo

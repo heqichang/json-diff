@@ -1,0 +1,16 @@
+{
+  "name": "John Doe",
+  "age": 30,
+  "email": "john@example.com",
+  "address": {
+    "street": "123 Main St",
+    "city": "New York",
+    "zip": "10001"
+  },
+  "hobbies": ["reading", "gaming", "coding"],
+  "scores": [
+    { "id": 1, "subject": "Math", "score": 90 },
+    { "id": 2, "subject": "English", "score": 85 },
+    { "id": 3, "subject": "Science", "score": 88 }
+  ]
+}
